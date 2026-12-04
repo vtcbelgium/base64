@@ -296,13 +296,7 @@
   </a>
 </div>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js').catch(function() {});
-  });
-}
-</script>
+<script src="/sw-register.js" defer></script>
   <script src="/ping.js" defer></script>
 </body>
 </html>

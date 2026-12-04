@@ -59,7 +59,7 @@ export function decodeToBytes(input: string): Uint8Array<ArrayBuffer> {
 export function decodeToText(input: string): string {
   const bytes = decodeToBytes(input);
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
     throw new Error('Decoded data is not valid UTF-8 text. Download it as a file instead.');
   }
@@ -86,7 +86,7 @@ export function detectFileType(bytes: Uint8Array): FileType | null {
 
 function isUtf8(bytes: Uint8Array): boolean {
   try {
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
     // Control characters other than tab/newline/carriage return suggest binary data.
     return !/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(text);
   } catch {

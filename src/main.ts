@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const kind = info.fileType ? `${info.fileType.mime} file` : info.isText ? 'UTF-8 text' : 'binary data';
     const heading = `${info.variant} Base64${info.padded ? ', padded' : ''} · ${info.byteLength} bytes · ${kind}`;
     const body = info.isText
-      ? new TextDecoder().decode(bytes)
+      ? new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes)
       : `Binary payload (${info.byteLength} bytes). Use "Download Decoded File" to save it.`;
     render(heading, body);
   };
